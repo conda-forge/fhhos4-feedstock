@@ -4,7 +4,7 @@ context:
   version: "1.5.0"
   build_base: 1
   # nompi preferred: installed unless a build with MPI is asked for (fhhos4=*=mpi_mpich_*)
-  build: ${{ build_base if mpi != 'nompi' else build_base + 100 }}
+  build: 1
   mpi_prefix: ${{ 'mpi_' + mpi if mpi != 'nompi' else 'nompi' }}
 
 package:
