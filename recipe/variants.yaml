@@ -1,0 +1,5 @@
+# Without MPI (the default package), with MPICH, with Open MPI
+mpi:
+  - nompi
+  - mpich
+  - openmpi
