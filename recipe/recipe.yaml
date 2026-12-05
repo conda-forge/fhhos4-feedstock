@@ -21,7 +21,8 @@ build:
   # Windows (MSVC) not tested
   skip: win
   script:
-    - cmake -S . -B build-library -G Ninja ${CMAKE_ARGS} -DCMAKE_BUILD_TYPE=Release -DENABLE_PROGRAM=OFF -DENABLE_MPI=${{ 'OFF' if mpi == 'nompi' else 'ON' }}
+    # ENABLE_TESTS=OFF: up to 1.5.0, the tests need GoogleTest with MPI (OFF by default from 1.6)
+    - cmake -S . -B build-library -G Ninja ${CMAKE_ARGS} -DCMAKE_BUILD_TYPE=Release -DENABLE_PROGRAM=OFF -DENABLE_TESTS=OFF -DENABLE_MPI=${{ 'OFF' if mpi == 'nompi' else 'ON' }}
     - cmake --build build-library
     - cmake --install build-library --component library
 
