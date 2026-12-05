@@ -16,5 +16,13 @@ llvm_openmp:
 - '22'
 macos_machine:
 - x86_64-apple-darwin13.4.0
+mpi:
+- mpich
+mpich:
+- '4'
+mumps_mpi:
+- 5.8.2
+openmpi:
+- '5'
 target_platform:
 - osx-64
