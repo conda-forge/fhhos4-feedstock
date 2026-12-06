@@ -2,9 +2,9 @@
 # Three builds (variants.yaml: mpi): nompi (Eigen only, the default), mpich and openmpi (ENABLE_MPI, with MUMPS).
 context:
   version: "1.5.0"
-  build_base: 1
+  build_base: 2
   # nompi preferred: installed unless a build with MPI is asked for (fhhos4=*=mpi_mpich_*)
-  build: 1
+  build: ${{ build_base if mpi != 'nompi' else build_base + 100 }}
   mpi_prefix: ${{ 'mpi_' + mpi if mpi != 'nompi' else 'nompi' }}
 
 package:
